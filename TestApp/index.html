@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Repertoire Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">&#9818; Chess Repertoire Trainer</div>
+    <nav>
+      <button class="nav-btn active" data-view="explore">Explore</button>
+      <button class="nav-btn" data-view="repertoire">My Repertoire</button>
+      <button class="nav-btn" data-view="train">Train</button>
+      <button class="nav-btn" data-view="chesscom">Chess.com</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- EXPLORE VIEW -->
+    <section id="view-explore" class="view active">
+      <div class="board-panel">
+        <div class="board-header">
+          <h2 id="opening-name">Starting Position</h2>
+          <p id="opening-eco" class="eco-code"></p>
+        </div>
+        <div id="chessboard" class="chessboard"></div>
+        <div class="board-controls">
+          <button id="btn-flip" title="Flip board">&#8693;</button>
+          <button id="btn-first" title="Go to start">&laquo;</button>
+          <button id="btn-prev" title="Previous move">&lsaquo;</button>
+          <button id="btn-next" title="Next move">&rsaquo;</button>
+          <button id="btn-last" title="Go to end">&raquo;</button>
+          <button id="btn-reset" title="Reset board">&#8634;</button>
+        </div>
+        <div id="move-list" class="move-list"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="search-box">
+          <input type="text" id="opening-search" placeholder="Search openings...">
+        </div>
+        <div id="opening-browser" class="opening-browser"></div>
+        <div class="add-repertoire-section">
+          <button id="btn-add-to-repertoire" class="btn-primary" disabled>
+            + Add Current Line to Repertoire
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPERTOIRE VIEW -->
+    <section id="view-repertoire" class="view">
+      <div class="board-panel">
+        <div class="board-header">
+          <h2 id="rep-opening-name">My Repertoire</h2>
+        </div>
+        <div id="rep-chessboard" class="chessboard"></div>
+        <div class="board-controls">
+          <button id="rep-btn-flip" title="Flip board">&#8693;</button>
+          <button id="rep-btn-first" title="Go to start">&laquo;</button>
+          <button id="rep-btn-prev" title="Previous move">&lsaquo;</button>
+          <button id="rep-btn-next" title="Next move">&rsaquo;</button>
+          <button id="rep-btn-last" title="Go to end">&raquo;</button>
+        </div>
+        <div id="rep-move-list" class="move-list"></div>
+      </div>
+      <div class="side-panel">
+        <div class="repertoire-tabs">
+          <button class="rep-tab active" data-color="white">White Repertoire</button>
+          <button class="rep-tab" data-color="black">Black Repertoire</button>
+        </div>
+        <div id="repertoire-list" class="repertoire-list"></div>
+        <div class="repertoire-stats" id="repertoire-stats"></div>
+      </div>
+    </section>
+
+    <!-- TRAIN VIEW -->
+    <section id="view-train" class="view">
+      <div class="board-panel">
+        <div class="board-header">
+          <h2 id="train-title">Opening Trainer</h2>
+          <p id="train-subtitle" class="subtitle">Learn your repertoire move by move</p>
+        </div>
+        <div id="train-chessboard" class="chessboard"></div>
+        <div id="train-feedback" class="train-feedback"></div>
+        <div id="train-move-prompt" class="train-move-prompt"></div>
+        <div class="train-step-controls">
+          <button id="btn-show-move" class="btn-secondary" disabled>Show Move</button>
+          <button id="btn-skip-move" class="btn-secondary" disabled>Skip</button>
+        </div>
+        <div id="train-move-history" class="move-list"></div>
+      </div>
+      <div class="side-panel">
+        <div class="train-config">
+          <h3>Training Settings</h3>
+          <div class="form-group">
+            <label>Play as:</label>
+            <div class="btn-group">
+              <button class="train-color-btn active" data-color="white">White</button>
+              <button class="train-color-btn" data-color="black">Black</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Opening:</label>
+            <select id="train-opening-select" title="Select opening to train">
+              <option value="all">All Repertoire Lines</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mode:</label>
+            <div class="btn-group">
+              <button class="train-mode-btn active" data-mode="learn">Learn</button>
+              <button class="train-mode-btn" data-mode="test">Test</button>
+            </div>
+          </div>
+          <button id="btn-start-training" class="btn-primary btn-large">Start Learning</button>
+          <button id="btn-next-line" class="btn-secondary hidden">Next Line</button>
+        </div>
+        <div id="train-line-progress" class="train-line-progress"></div>
+        <div id="train-score" class="train-score">
+          <div class="score-item correct">
+            <span class="score-label">Correct</span>
+            <span id="score-correct" class="score-value">0</span>
+          </div>
+          <div class="score-item incorrect">
+            <span class="score-label">Mistakes</span>
+            <span id="score-incorrect" class="score-value">0</span>
+          </div>
+          <div class="score-item streak">
+            <span class="score-label">Mastered</span>
+            <span id="score-mastered" class="score-value">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CHESS.COM VIEW -->
+    <section id="view-chesscom" class="view">
+      <div class="chesscom-container">
+        <!-- GM Presets -->
+        <div class="chesscom-card" id="gm-presets-card">
+          <h3>&#9818; Study Grandmaster Openings</h3>
+          <p class="card-desc">Analyze the opening repertoires of the world's top players</p>
+          <div class="gm-grid">
+            <button class="gm-btn" data-username="MagnusCarlsen">
+              <span class="gm-flag">&#127475;&#127476;</span>
+              <span class="gm-name">Magnus Carlsen</span>
+              <span class="gm-title">World Champion</span>
+            </button>
+            <button class="gm-btn" data-username="Hikaru">
+              <span class="gm-flag">&#127482;&#127480;</span>
+              <span class="gm-name">Hikaru Nakamura</span>
+              <span class="gm-title">Speed Chess King</span>
+            </button>
+            <button class="gm-btn" data-username="Firouzja2003">
+              <span class="gm-flag">&#127467;&#127479;</span>
+              <span class="gm-name">Alireza Firouzja</span>
+              <span class="gm-title">Rising Prodigy</span>
+            </button>
+            <button class="gm-btn" data-username="FabianoCaruana">
+              <span class="gm-flag">&#127482;&#127480;</span>
+              <span class="gm-name">Fabiano Caruana</span>
+              <span class="gm-title">US #1</span>
+            </button>
+            <button class="gm-btn" data-username="DanielNaroditsky">
+              <span class="gm-flag">&#127482;&#127480;</span>
+              <span class="gm-name">Daniel Naroditsky</span>
+              <span class="gm-title">Danya — Chess Educator</span>
+            </button>
+            <button class="gm-btn" data-username="LevonAronian">
+              <span class="gm-flag">&#127462;&#127474;</span>
+              <span class="gm-name">Levon Aronian</span>
+              <span class="gm-title">Super GM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Lookup -->
+        <div class="chesscom-card" id="chesscom-login-card">
+          <h3>&#9818; Connect Your Chess.com Account</h3>
+          <p class="card-desc">Enter your Chess.com username to analyze your games and get personalized opening suggestions.</p>
+          <div class="chesscom-search">
+            <input type="text" id="chesscom-username" placeholder="Chess.com username...">
+            <button id="btn-chesscom-lookup" class="btn-primary">Look Up</button>
+          </div>
+          <div id="chesscom-loading" class="loading hidden">Fetching profile...</div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="chesscom-card hidden" id="chesscom-profile-card">
+          <div class="profile-header">
+            <img id="chesscom-avatar" class="avatar" src="" alt="avatar">
+            <div class="profile-info">
+              <h3 id="chesscom-display-name"></h3>
+              <p id="chesscom-profile-url" class="profile-link"></p>
+              <button id="btn-chesscom-logout" class="btn-secondary btn-small">Disconnect</button>
+            </div>
+          </div>
+          <div class="ratings-grid" id="chesscom-ratings"></div>
+        </div>
+
+        <!-- Suggested Openings -->
+        <div class="chesscom-card hidden" id="chesscom-suggestions-card">
+          <h3>&#127919; Suggested Openings for Your Level</h3>
+          <p class="card-desc" id="suggestion-desc"></p>
+          <div id="chesscom-suggestions" class="suggestions-grid"></div>
+        </div>
+
+        <!-- Recent Games Analysis -->
+        <div class="chesscom-card hidden" id="chesscom-games-card">
+          <div class="card-header-row">
+            <h3>&#128202; Recent Games Analysis</h3>
+            <button id="btn-refresh-games" class="btn-secondary btn-small">Refresh</button>
+          </div>
+          <p class="card-desc">Your most common openings from recent games</p>
+          <div id="chesscom-opening-stats" class="opening-stats"></div>
+          <div id="chesscom-games-list" class="games-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="chess-engine.js"></script>
+  <script src="openings-db.js"></script>
+  <script src="chesscom.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
